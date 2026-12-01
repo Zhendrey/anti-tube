@@ -6,16 +6,17 @@ const formatText = (s) => s.trim().replace(/\s+/g, ' ');
 const normalizeText = (s) => s.toLowerCase();
 
 
+
+//creating a global URL api object
+const url = new URL("http://127.0.0.1:5500/index.html");
+
+
 //implementation
 const searchInput = document.querySelector(".search__input input");
+let inputValue = searchInput.textContent;
 searchInput.addEventListener("input", function(e){
     const value = e.target.value;
-    const formatedValue = formatText(value);
-    const normalizedValue = normalizeText(value);
-    const finalValue = formatText(normalizedValue);
-    console.log("Formated: " + formatedValue);
-    console.log("Normalized: " + normalizedValue);
-    console.log("Formated + Normalized: " + finalValue);
+    inputValue = value;
 });
 
 
@@ -136,76 +137,32 @@ const videos = [
         watches: 31706033
     }
     }
-];
+].map((video, index) => (
+    {id: index+1, ...video, title: video.title}
+));
 
 
-//render videos on the search page
-function renderVideos(videos)
+//handle search input
+function handleSearch(e, url, value)
 {
-    videos.forEach(({thumbnail, link, title, author, stats})=>{
-        const resultsContent = document.querySelector("div.results__content");
-        const videoElement = 
-        `
-        <article class="results__video video">
-            <div class="video__container">
-                <a target="_blank" href="${link}" class="video__thumbnail">
-                    <img src="${thumbnail}" alt="${author} - &quot;${title}&quot;">
-                </a>
-                <div class="video__body">
-                    <h2 class="video__title">${title}</h2>
-                    <p class="video__author"><span>By: </span> <em>${author}</em></p>
-                    <div class="video__stats">
-                        <div class="video__like-ratio">
-                            <div class="video__like-measure">
-                                <img src="./assets/images/thumb-up.svg" alt="Thumbs up">
-                                ${stats.likes.toLocaleString()}
-                            </div>
-                            <div class="video__like-measure">
-                                <img src="./assets/images/thumb-down.svg" alt="Thumbs down">
-                                ${stats.dislikes.toLocaleString()}
-                            </div>
-                        </div>
-                        <span> | </span>
-                        <span class="video__views">${stats.watches.toLocaleString()} watched</span>
-                    </div>
-                </div>
-            </div>
-        </article>
-        `;
-        resultsContent.insertAdjacentHTML("beforeend", videoElement);
-    })
+    e.preventDefault();
+    url.pathname = "/results.html";
+    url.search = `?input=${value}`;
+    window.location.href = url.toString();
 }
 
-
 //implementation
-const { pathname } = location;
-if(pathname === "/results.html") renderVideos(videos);
+const searchButton = document.querySelector("a.search__button");
+searchButton.addEventListener("click", (e)=>handleSearch(e, url, inputValue));
+window.addEventListener("keyup", function(e){
+    if(e.key == "Enter")
+    {
+        if(e.target.tagName == "INPUT" || e.target.tagName == "A")
+        {
+            handleSearch(e, url, inputValue);
+        }
+    }
+})
 
-
-/*
-<article class="results__video video">
-    <div class="video__container">
-        <a target="_blank" href="https://www.youtube.com/watch?v=WsQQvHm4lSw" class="video__thumbnail">
-            <img src="https://i.ytimg.com/vi/WsQQvHm4lSw/hq720.jpg?sqp=-oaymwEnCNAFEJQDSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLCzT3v2A8Np0ptpxXpytS_c7LHxYg" alt="The Organic Chemistry Tutor - &quot;Understand Calculus in 35 Minutes&quot;">
-        </a>
-        <div class="video__body">
-            <h2 class="video__title">Understand Calculus in 35 Minutes</h2>
-            <p class="video__author"><span>By: </span> <em>The Organic Chemistry Tutor</em></p>
-            <div class="video__stats">
-                <div class="video__like-ratio">
-                    <div class="video__like-measure">
-                        <img src="./assets/images/thumb-up.svg" alt="Thumbs up">
-                        100
-                    </div>
-                    <div class="video__like-measure">
-                        <img src="./assets/images/thumb-down.svg" alt="Thumbs down">
-                        1
-                    </div>
-                </div>
-                <span> | </span>
-                <span class="video__views">1,236 watched</span>
-            </div>
-        </div>
-    </div>
-</article>
-*/
+export { formatText, normalizeText, handleSearch };
+export { videos };
