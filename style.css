@@ -56,6 +56,59 @@ body
 }
 
 
+/* Loading screen */
+.loading {
+    position: absolute;
+    z-index: 100;
+    width: 100vw;
+    height: 100vh;
+    background-color: rgb(29, 29, 29);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    opacity: 1;
+    &.removed{
+        display: none;
+        opacity: 0;
+    }
+}
+.loading__title {
+    font-size: 36px;
+    font-weight: bold;
+    margin-block-end: 0.5em;
+}
+.loading__subtitle {
+    font-size: 24px;
+}
+
+/* Error screen */
+.error {
+    position: absolute;
+    z-index: 100;
+    width: 100vw;
+    height: 100vh;
+    background-color: rgb(29, 29, 29);
+    display: none;
+    opacity: 0;
+    &.appeared{
+        opacity: 1;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-direction: column;
+    }
+}
+.error__title {
+    font-size: 36px;
+    font-weight: bold;
+    margin-block-end: 0.5em;
+}
+.error__subtitle {
+    font-size: 24px;
+}
+
+
 /* Header */
 .header
 {
