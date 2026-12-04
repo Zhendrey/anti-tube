@@ -11,12 +11,19 @@ const searchInput = DOM.searchInput;
 let inputValue = searchInput.textContent;
 
 
+//storing the loading state in localStorage
+if(localStorage.getItem("loaded") == null)
+{
+    localStorage.setItem("loaded", false);
+}
+
+
 //create a fake delayed promise to allow the loading state to render
 //until the promise is resolved (you can use async/await)
 const videosLoaded = new Promise((res,rej)=>{
     setTimeout(() => {
-        res(videos);
         // rej(new Error("Failed to load videos"))
+        res(videos);
     }, 3500);
 })
 
@@ -24,26 +31,34 @@ async function loadVideos()
 {
     try
     {
-        const videos = await videosLoaded;
-        console.log("videos are up");
-        return videos;
+        if(JSON.parse(localStorage.getItem("loaded")) == false){
+            const videos = await videosLoaded;
+            console.log("videos are up");
+            localStorage.setItem("loaded", true);
+            return videos;
+        }
     }catch(err)
     {
-        console.error(err.message);
+        // console.error(err.message);
         return err.message;
     }
 }
 
-const vids = await loadVideos();
-if(typeof vids == "object"){
-    loadingScreen.classList.add("removed");
-}else 
+const vids = await loadVideos() || videos;
+try
 {
-    const err = vids;
-    errorScreen.classList.add("appeared");
-    errorScreen.querySelector(".error__title").textContent = err;
+    if(typeof vids == "object" || JSON.parse(localStorage.getItem("loaded"))){
+        loadingScreen.classList.add("removed");
+    }else 
+    {
+        const err = vids;
+        errorScreen.classList.add("appeared");
+        errorScreen.querySelector(".error__title").textContent = err;
+    }
+}catch(err)
+{
+    console.log("out of the search page");
 }
-
 
 //create a global URL api object
 const url = new URL(window.location.href);
