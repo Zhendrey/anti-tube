@@ -1,5 +1,5 @@
 # Anti Tube
-### A video app, driven on the intentional user-based consumption
+### A video app, driven by intentional video discovery
 
 ## Product Problem
 Imagine going to a video platform (like YouTube), just to watch a specific video.
