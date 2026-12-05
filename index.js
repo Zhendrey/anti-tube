@@ -11,10 +11,10 @@ const searchInput = DOM.searchInput;
 let inputValue = searchInput.textContent;
 
 
-//storing the loading state in localStorage
-if(localStorage.getItem("loaded") == null)
+//storing the loading state in sessionStorage
+if(sessionStorage.getItem("loaded") == null)
 {
-    localStorage.setItem("loaded", false);
+    sessionStorage.setItem("loaded", false);
 }
 
 
@@ -31,10 +31,10 @@ async function loadVideos()
 {
     try
     {
-        if(JSON.parse(localStorage.getItem("loaded")) == false){
+        if(JSON.parse(sessionStorage.getItem("loaded")) == false){
             const videos = await videosLoaded;
             console.log("videos are up");
-            localStorage.setItem("loaded", true);
+            sessionStorage.setItem("loaded", true);
             return videos;
         }
     }catch(err)
@@ -47,7 +47,7 @@ async function loadVideos()
 const vids = await loadVideos() || videos;
 try
 {
-    if(typeof vids == "object" || JSON.parse(localStorage.getItem("loaded"))){
+    if(typeof vids == "object" || JSON.parse(sessionStorage.getItem("loaded"))){
         loadingScreen.classList.add("removed");
     }else 
     {
