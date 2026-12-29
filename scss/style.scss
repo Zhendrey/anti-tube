@@ -2,13 +2,15 @@
 @import url("https://fonts.googleapis.com/css?family=Biryani:regular,600,800&display=swap");
 
 /*VARIABLES*/
-:root{
-    --mobile-s: 320px;
-    --tablet: 768px;
-    --laptop-s: 1024px;
-    --laptop: 1440px;
-    --icon-size: 30px;
-}
+$mobile-s: 320px;
+$tablet: 768px;
+$laptop-s: 1024px;
+$laptop: 1440px;
+$laptop-l: 1920px;
+$tv: 2560px;
+$icon-size: 30px;
+
+
 * { padding: 0; margin: 0; border: 0; }
 *,*::before,*:after{
     -moz-box-sizing: border-box;
@@ -160,14 +162,14 @@ main
 }
 .search__title
 {
-    font-size: 36px;
+    font-size: 3rem;
     margin-block-end: 10px;
     font-weight: 800;
     text-align: center;
 }
 .search__subtitle
 {
-    font-size: var(--icon-size);
+    font-size: $icon-size;
     margin-block-end: 20px;
     text-align: center;
 }
@@ -218,7 +220,7 @@ main
 footer
 {
     background-color: rgb(10, 10, 10);
-    padding: var(--icon-size);
+    padding: $icon-size;
     text-align: center;
 }
 .app-credit
@@ -280,7 +282,7 @@ footer
     }
     .search__icon-filter
     {
-        width: var(--icon-size);
+        width: $icon-size;
         aspect-ratio: 1/1;
         display: inline-block;
         & img
@@ -386,6 +388,4 @@ main.results
 .video__like-measure {
     display: flex;
     align-items: center;
-}
-.video__views {
 }
