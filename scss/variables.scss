@@ -1,0 +1,65 @@
+//SCREEN WIDTHS
+$mobile-s: 320;
+$mobile: 375;
+$mobile-l: 425;
+$tablet: 768;
+$laptop-s: 1024;
+$laptop: 1440;
+$laptop-l: 1920;
+$tv: 2560;
+
+
+//COLORS
+$purple: hsl(278, 100%, 54%);
+$purple-25: hsl(278, 100%, 25%);
+$purple-35: hsl(278, 100%, 35%);
+$purple-45: hsl(278, 100%, 45%);
+$purple-48: hsl(278, 100%, 48%);
+$purple-61: hsl(278, 100%, 61%);
+$purple-72: hsl(278, 100%, 72%);
+
+$white: hsl(0, 0, 100%);
+$white-10a: hsla(0, 0, 100%, 0.1);
+$white-27: hsl(0, 0, 27%);
+$white-85: hsl(0, 0, 85%);
+$white-90: hsl(0, 0, 90%);
+$white-92: hsl(0, 0, 92%);
+
+$black: hsl(0, 0, 0%);
+$black-10: hsl(0, 0, 10%);
+$black-35a: hsla(0, 0, 0, 0.35);
+$black-40a: hsla(0, 0, 0, 0.40);
+$black-45a: hsla(0, 0, 0, 0.45);
+$black-50a: hsla(0, 0, 0, 0.50);
+$black-75a: hsla(0, 0, 0, 0.75);
+
+$gold: hsl(41, 100%, 50%);
+
+$blue: hsl(263, 65%, 92%);
+
+$lime: hsl(97, 100%, 50%);
+
+$red-68: hsl(0, 100%, 68%);
+$red-75: hsl(0, 100%, 75%);
+
+
+//FONTS
+$biryani: "Biryani";
+$trebuchet-MS: "Trebuchet MS";
+
+
+//FONT-SIZE
+$h1: 48px;
+$h2: 40px;
+$h3: 36px;
+$h4: 24px;
+$h5: 20px;
+$p: 16px;
+
+
+//GAPS
+
+
+
+//FIXED SIZES
+$icon-size: 30px;

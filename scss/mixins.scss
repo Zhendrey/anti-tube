@@ -1,0 +1,16 @@
+@use 'variables.scss';
+
+//!ADAPTIVE FONT MIXIN (SCSS)
+$minWidth: 320;
+$maxWidth: 1440;
+
+@mixin adaptive-font($pcSize, $mobileSize){
+    $pcMobileDiffenrece: $pcSize - $mobileSize;
+    $addMobSize:$pcMobileDiffenrece + $pcMobileDiffenrece * 0.7;
+    @media (max-width: 767px) {
+        font-size: calc(#{$mobileSize + px} + #{$addMobSize} * ((100vw - #{$minWidth + px}) / #{$maxWidth}));
+    }
+    @media (min-width: 768px) {
+        font-size: calc(#{$mobileSize + px} + #{$pcMobileDiffenrece} * (100vw / #{$maxWidth}));
+    }
+}

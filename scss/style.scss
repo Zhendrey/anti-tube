@@ -1,58 +1,13 @@
-/* FONTS */
-@import url("https://fonts.googleapis.com/css?family=Biryani:regular,600,800&display=swap");
-
-/*VARIABLES*/
-$mobile-s: 320px;
-$tablet: 768px;
-$laptop-s: 1024px;
-$laptop: 1440px;
-$laptop-l: 1920px;
-$tv: 2560px;
-$icon-size: 30px;
+@use 'variables.scss';
+@use 'fonts.scss';
+@use 'reset.scss';
+@use 'components.scss';
+@use 'templates.scss';
+@use 'mixins.scss';
 
 
-* { padding: 0; margin: 0; border: 0; }
-*,*::before,*:after{
-    -moz-box-sizing: border-box;
-    -webkit-box-sizing: border-box;
-    box-sizing: border-box;
-}
-nav,footer,header,aside{display: block;}
-html,body{
-    height: 100%;
-    min-width: 20rem;
-    font-size: 100%;
-    line-height: 1;
-    -ms-text-size-adjust: 100%;
-    -moz-text-size-adjust: 100%;
-    -webkit-text-size-adjust: 100%;
-}
 body{
-    font-family: "Biryani";
-    font-size: 0.875rem;
-}
-input,button,textarea{font-family: inherit;}
-input::-ms-clear{display: none;}
-button{cursor: pointer;}
-button::-moz-focus-inner{padding: 0;border: 0;} a{color: inherit;}
-a, a:visited{text-decoration: none;}
-a:hover{text-decoration: none;}
-ul li{list-style: none;}
-img{vertical-align: top;}
-h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight: inherit;}
-
-/*COMPONENTS*/
-.wrapper{
-    display: flex;
-    flex-direction: column;
-    min-height: 100%;
-    overflow: clip;
-}
-
-
-/* STYLE.CSS */
-body
-{
+    font-family: variables.$biryani;
     color: rgb(255, 255, 255);
     background-color: rgb(29, 29, 29);
 }
@@ -133,8 +88,6 @@ body
 }
 .header__logo
 {
-    width: 85px;
-    height: 85px;
     & img
     {
         width: 100%;
@@ -169,7 +122,7 @@ main
 }
 .search__subtitle
 {
-    font-size: $icon-size;
+    font-size: variables.$icon-size;
     margin-block-end: 20px;
     text-align: center;
 }
@@ -220,7 +173,7 @@ main
 footer
 {
     background-color: rgb(10, 10, 10);
-    padding: $icon-size;
+    padding: variables.$icon-size;
     text-align: center;
 }
 .app-credit
@@ -282,7 +235,7 @@ footer
     }
     .search__icon-filter
     {
-        width: $icon-size;
+        width: variables.$icon-size;
         aspect-ratio: 1/1;
         display: inline-block;
         & img
