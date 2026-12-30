@@ -1,0 +1,56 @@
+@use "variables";
+@use "mixins";
+
+%h1
+{
+    font-family: variables.$trebuchet-MS;
+    @include mixins.adaptive-font(variables.$h1, variables.$h3);
+    font-weight: 800;
+    line-height: 116.041667%; /* 55.7/48 */
+}
+
+
+%h2
+{
+    font-family: variables.$trebuchet-MS;
+    @include mixins.adaptive-font(variables.$h2, variables.$h4);
+    font-weight: 400;
+    line-height: 116%; /* 46.4/40 */
+}
+
+
+%h3
+{
+    font-family: variables.$biryani;
+    @include mixins.adaptive-font(variables.$h3, variables.$h4);
+    font-weight: 400;
+    line-height: 133.333333%; /* 48/36 */
+}
+
+
+%h4
+{
+    font-family: variables.$biryani;
+    @include mixins.adaptive-font(variables.$h4, variables.$p-big);
+    font-weight: 400;
+    line-height: 176.666667%; /* 42.4/24 */
+}
+
+
+%h5
+{
+    font-family: variables.$trebuchet-MS;
+    font-size: #{variables.$h5 + px};
+    font-weight: 400;
+    line-height: 176.5%; /* 35.3/20 */
+}
+
+
+%p
+{
+    font-family: variables.$trebuchet-MS;
+    font-size: #{variables.$p + px};
+    font-weight: 400;
+    line-height: 176.25%; /* 28.2/16 */
+}
+

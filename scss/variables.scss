@@ -1,4 +1,4 @@
-//SCREEN WIDTHS
+//SCREEN WIDTHS (PIXELS)
 $mobile-s: 320;
 $mobile: 375;
 $mobile-l: 425;
@@ -48,18 +48,21 @@ $biryani: "Biryani";
 $trebuchet-MS: "Trebuchet MS";
 
 
-//FONT-SIZE
-$h1: 48px;
-$h2: 40px;
-$h3: 36px;
-$h4: 24px;
-$h5: 20px;
-$p: 16px;
-
-
-//GAPS
-
+//FONT-SIZES (PIXELS)
+$h1: 48;
+$h2: 40;
+$h3: 36;
+$h4: 24;
+$h5: 20;
+$p-big: 18;
+$p: 16;
 
 
 //FIXED SIZES
 $icon-size: 30px;
+
+
+//BORDER-RADII
+$default-radius: 6px;
+$circle-radius: 50px;
+$toggle-radius: 15px;

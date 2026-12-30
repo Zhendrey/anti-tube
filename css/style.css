@@ -1,12 +1,28 @@
 /* FONTS */
 @import url("https://fonts.googleapis.com/css?family=Biryani:regular,800&display=swap");
-@font-face {
+.search__title {
   font-family: "Trebuchet MS";
-  src: url("/fonts/Trebuchet MS.ttf"), url("/fonts/Trebuchet MS Bold.ttf"), url("/fonts/Trebuchet MS Bold Italic.ttf"), url("/fonts/Trebuchet MS Italic.ttf");
-  font-weight: normal;
-  font-style: normal;
-  font-display: block;
+  font-weight: 800;
+  line-height: 116.041667%; /* 55.7/48 */
 }
+@media (max-width: 767px) {
+  .search__title {
+    font-size: calc(36px + 20.4 * (100vw - 320px) / 1440);
+  }
+}
+@media (min-width: 768px) {
+  .search__title {
+    font-size: calc(36px + 12 * 100vw / 1440);
+  }
+}
+
+.dropdown__option, body {
+  font-family: "Trebuchet MS";
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 176.25%; /* 28.2/16 */
+}
+
 * {
   padding: 0;
   margin: 0;
@@ -35,7 +51,7 @@ html, body {
 
 body {
   font-family: "Biryani";
-  font-size: 0.875rem;
+  color: hsl(0, 0%, 100%);
 }
 
 input, button, textarea {
@@ -80,6 +96,13 @@ h1, h2, h3, h4, h5, h6 {
   font-weight: inherit;
 }
 
+@font-face {
+  font-family: "Trebuchet MS";
+  src: url("/fonts/Trebuchet MS.ttf"), url("/fonts/Trebuchet MS Bold.ttf"), url("/fonts/Trebuchet MS Bold Italic.ttf"), url("/fonts/Trebuchet MS Italic.ttf");
+  font-weight: normal;
+  font-style: normal;
+  font-display: block;
+}
 .wrapper {
   display: flex;
   flex-direction: column;
@@ -87,6 +110,41 @@ h1, h2, h3, h4, h5, h6 {
   overflow: clip;
 }
 
+.input {
+  display: inline-flex;
+  column-gap: 10px;
+  border: 1px solid rgb(255, 255, 255);
+  padding: 5px;
+  align-items: center;
+  background-color: transparent;
+  border-radius: 6px;
+}
+.input input {
+  color: rgb(255, 255, 255);
+  background-color: inherit;
+}
+.input input::placeholder {
+  color: rgb(255, 255, 255);
+  font-style: italic;
+}
+
+.button {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 10px;
+  border-radius: 6px;
+}
+
+.dropdown {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 5px;
+  border: 1px solid hsl(0, 0%, 100%);
+  border-radius: 6px;
+}
 body {
   font-family: "Biryani";
   color: rgb(255, 255, 255);
@@ -194,9 +252,7 @@ main {
 }
 
 .search__title {
-  font-size: 3rem;
   margin-block-end: 10px;
-  font-weight: 800;
   text-align: center;
 }
 
@@ -235,13 +291,6 @@ main {
 }
 
 .search__button {
-  display: inline-flex;
-  justify-content: center;
-  align-items: center;
-  border-radius: 6px;
-  padding-inline: 10px;
-  aspect-ratio: 12/5;
-  text-align: center;
   color: black;
   background-color: rgb(255, 255, 255);
 }

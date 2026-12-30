@@ -1,6 +1,56 @@
+@use "variables";
+@use "templates";
+
 .wrapper{
     display: flex;
     flex-direction: column;
     min-height: 100%;
     overflow: clip;
+}
+
+.input
+{
+    display: inline-flex;
+    column-gap: 10px;
+    border: 1px solid rgb(255, 255, 255);
+    padding: 5px;
+    align-items: center;
+    background-color: transparent;
+    border-radius: variables.$default-radius;
+    & input
+    {
+        color: rgb(255, 255, 255);
+        background-color: inherit;
+        &::placeholder
+        {
+            color: rgb(255, 255, 255);
+            font-style: italic;
+        }
+    }
+}
+
+.button
+{
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 10px;
+    border-radius: variables.$default-radius;
+}
+
+.dropdown
+{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 5px;
+
+    border: 1px solid variables.$white;
+    border-radius: variables.$default-radius;
+    &__option
+    {
+        @extend %p;
+    }
 }

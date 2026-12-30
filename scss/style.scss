@@ -1,6 +1,6 @@
+@use 'reset.scss';
 @use 'variables.scss';
 @use 'fonts.scss';
-@use 'reset.scss';
 @use 'components.scss';
 @use 'templates.scss';
 @use 'mixins.scss';
@@ -115,9 +115,8 @@ main
 }
 .search__title
 {
-    font-size: 3rem;
+    @extend %h1;
     margin-block-end: 10px;
-    font-weight: 800;
     text-align: center;
 }
 .search__subtitle
@@ -157,13 +156,6 @@ main
 }
 .search__button
 {
-    display: inline-flex;
-    justify-content: center;
-    align-items: center;
-    border-radius: 6px;
-    padding-inline: 10px;
-    aspect-ratio: 12/5;
-    text-align: center;
     color: black;
     background-color: rgb(255, 255, 255);
 }

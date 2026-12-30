@@ -1,3 +1,6 @@
+@use "templates";
+@use "variables";
+
 * { padding: 0; margin: 0; border: 0; }
 *,*::before,*:after{
     -moz-box-sizing: border-box;
@@ -15,8 +18,9 @@ html,body{
     -webkit-text-size-adjust: 100%;
 }
 body{
-    font-family: "Biryani";
-    font-size: 0.875rem;
+    font-family: variables.$biryani;
+    @extend %p;
+    color: variables.$white;
 }
 input,button,textarea{font-family: inherit;}
 input::-ms-clear{display: none;}
